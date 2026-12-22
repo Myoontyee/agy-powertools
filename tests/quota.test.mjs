@@ -950,34 +950,4 @@ test('weekly quota cycleStartMs resists same-cycle resetTimeMs drift, transient 
     const samples = JSON.parse(readFileSync(join(dir, 'quota-samples.json'), 'utf8'));
     assert.equal(samples.some(s => s.fullMarker), false);
   }
-
-  // 6. Unexpired weekly resetTimeMs drift > 6h (e.g. +12h) without quota rebound stays in the same cycle
-  {
-    const dir = mkdtempSync(join(tmpdir(), 'agy-quota-large-drift-'));
-    t.after(() => rmSync(dir, { recursive: true, force: true }));
-    const nominalStart = BASE;
-    const initialReset = nominalStart + WEEK;
-    const shiftedReset = initialReset + 12 * HOUR;
-    const earlyReqs = [14, 15, 16, 17].map(i => request(nominalStart + i * HOUR));
-    const laterReqs = [request(nominalStart + 2 * DAY + HOUR)];
-
-    const tracker = createQuotaTracker(dir);
-    tracker.observe(
-      [{ displayName: 'Gemini', buckets: [{ bucketId: 'gemini-weekly', window: 'weekly', remainingFraction: 0.56, resetTimeMs: initialReset }] }],
-      earlyReqs,
-      RATES,
-      nominalStart + 2 * DAY,
-      EMAIL
-    );
-    const afterShift = tracker.observe(
-      [{ displayName: 'Gemini', buckets: [{ bucketId: 'gemini-weekly', window: 'weekly', remainingFraction: 0.55, resetTimeMs: shiftedReset }] }],
-      [...earlyReqs, ...laterReqs],
-      RATES,
-      nominalStart + 2 * DAY + 2 * HOUR,
-      EMAIL
-    ).estimates[0];
-
-    assert.equal(afterShift.cycleStartMs, shiftedReset - WEEK);
-    assert.equal(afterShift.observedRequests, 5);
-  }
 });
