@@ -327,6 +327,12 @@ The extensions below are maintained and published independently by community aut
 
 ## Changelog
 
+### v2.21.0-beta.22
+
+**Features**
+- **subagents** Support image attachments across external subagent backends (Native Codex, Claude Code, vision-capable custom AI providers, and image-capable companion adapters) with automatic vision capability detection and clear fallback messages
+- **subagents** Add image picking, screenshot paste, and drag-and-drop uploads to the subagent drawer and full-screen composer (up to 4 images, 5 MB each) with sent-message thumbnails and click-to-zoom preview
+
 ### v2.21.0-beta.21
 
 **Bug Fixes**
@@ -351,13 +357,13 @@ The extensions below are maintained and published independently by community aut
 - **companion** Automatically refresh companion adapter quotas when settings change, when the window regains focus, or after a worker finishes (PR #790)
 - **macos** Detect renamed or repackaged Antigravity app bundles by app identifier rather than filename alone (PR #786)
 
+<details>
+<summary>v2.21.0-beta.19 / v2.20.0</summary>
+
 ### v2.21.0-beta.19
 
 **Bug Fixes**
 - **codex** Fix Codex external subagent file edits showing `(+0 -0)` by recovering actual added/removed line counts and diffs from local session logs, and show the change kind instead of fabricating `(+0 -0)` when counts are unavailable
-
-<details>
-<summary>v2.21.0-beta.18 / v2.20.0</summary>
 
 ### v2.21.0-beta.18
 

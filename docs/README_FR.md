@@ -327,6 +327,12 @@ Les extensions ci-dessous sont maintenues et publiées indépendamment par des a
 
 ## Historique des versions
 
+### v2.21.0-beta.22
+
+**Nouveautés**
+- **subagents** Prise en charge des images jointes sur tous les moteurs de sous-agents externes (Native Codex, Claude Code, fournisseurs IA personnalisés compatibles vision et adaptateurs compagnons déclarant le support d'images) avec détection automatique et messages de secours clairs
+- **subagents** Ajout de la sélection d'images, du collage de captures d'écran et du glisser-déposer dans le tiroir et le panneau plein écran des sous-agents (jusqu'à 4 images de 5 Mo chacune), avec miniatures dans l'historique et aperçu agrandi au clic
+
 ### v2.21.0-beta.21
 
 **Corrections**
@@ -351,13 +357,13 @@ Les extensions ci-dessous sont maintenues et publiées indépendamment par des a
 - **companion** Actualisation automatique des quotas des adaptateurs compagnons après changement de réglages, retour du focus ou fin d'exécution d'un worker (PR #790)
 - **macos** Détection des applications Antigravity renommées ou reconditionnées via leur identifiant d'application et non uniquement par nom de fichier (PR #786)
 
+<details>
+<summary>v2.21.0-beta.19 / v2.20.0</summary>
+
 ### v2.21.0-beta.19
 
 **Corrections**
 - **codex** Correction de l’affichage `(+0 -0)` lors des modifications de fichiers par le sous-agent Codex en récupérant les vraies lignes ajoutées/supprimées et le diff depuis les journaux locaux, avec affichage du type d’opération en l’absence de comptage
-
-<details>
-<summary>v2.21.0-beta.18 / v2.20.0</summary>
 
 ### v2.21.0-beta.18
 

@@ -327,6 +327,12 @@ Aşağıdaki uzantılar topluluk yazarları tarafından bağımsız olarak geli�
 
 ## Sürüm Notları
 
+### v2.21.0-beta.22
+
+**Yeni Özellikler**
+- **subagents** Harici alt ajan arka uçlarında (Native Codex, Claude Code, görsel destekli özel yapay zeka sağlayıcıları ve görsel destekleyen eşlikçi bağdaştırıcılar) görsel ekleme desteği eklendi; modelin görsel giriş yeteneği otomatik algılanır ve yalnızca metin destekleyen modellerde açık uyarı gösterilir
+- **subagents** Alt ajan yan paneli ve tam ekran giriş kutusuna görsel seçme, ekran görüntüsü yapıştırma ve sürükle bırak yükleme (mesaj başına en fazla 4 görsel, her biri 5 MB sınırıyla), gönderilen mesaj küçük resimleri ve tıklayarak büyütme önizlemesi eklendi
+
 ### v2.21.0-beta.21
 
 **Hata Düzeltmeleri**
@@ -351,13 +357,13 @@ Aşağıdaki uzantılar topluluk yazarları tarafından bağımsız olarak geli�
 - **companion** Eşlikçi bağdaştırıcı kotaları ayar değişikliğinde, pencere odaklandığında ve iş parçacığı tamamlandığında otomatik yenilenir (PR #790)
 - **macos** Yeniden adlandırılmış veya yeniden paketlenmiş Antigravity.app paketleri yalnızca dosya adıyla değil uygulama kimliğiyle de tanınacak şekilde düzeltildi (PR #786)
 
+<details>
+<summary>v2.21.0-beta.19 / v2.20.0</summary>
+
 ### v2.21.0-beta.19
 
 **Hata Düzeltmeleri**
 - **codex** Codex harici alt ajanının dosya düzenlemelerinde `(+0 -0)` göstermesi düzeltildi: gerçek eklenen/silinen satır sayıları ve farklar yerel oturum kayıtlarından alınır, sayı yoksa işlem türü gösterilir
-
-<details>
-<summary>v2.21.0-beta.18 / v2.20.0</summary>
 
 ### v2.21.0-beta.18
 

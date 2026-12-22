@@ -327,6 +327,12 @@ Các tiện ích dưới đây do tác giả cộng đồng duy trì và phát h
 
 ## Lịch sử phiên bản
 
+### v2.21.0-beta.22
+
+**Tính năng mới**
+- **subagents** Hỗ trợ đính kèm ảnh trên các nền tảng tác tử con ngoài (Native Codex, Claude Code, nhà cung cấp AI tùy chỉnh hỗ trợ hình ảnh và bộ chuyển đổi đồng hành có hỗ trợ ảnh), tự động nhận diện khả năng xử lý ảnh và hiển thị thông báo rõ ràng khi mô hình chỉ hỗ trợ văn bản
+- **subagents** Bổ sung chọn ảnh, dán ảnh chụp màn hình và kéo thả ảnh trong khung nhập liệu của bảng tác tử con (tối đa 4 ảnh, mỗi ảnh không quá 5 MB), kèm ảnh thu nhỏ trong lịch sử và xem phóng to khi nhấp
+
 ### v2.21.0-beta.21
 
 **Sửa lỗi**
@@ -351,13 +357,13 @@ Các tiện ích dưới đây do tác giả cộng đồng duy trì và phát h
 - **companion** Tự động làm mới hạn mức bộ chuyển đổi đồng hành khi thay đổi cài đặt, khi cửa sổ lấy lại tiêu điểm hoặc sau khi tác vụ hoàn tất (PR #790)
 - **macos** Nhận diện các gói ứng dụng Antigravity đã đổi tên hoặc đóng gói lại bằng mã định danh ứng dụng thay vì chỉ theo tên tệp (PR #786)
 
+<details>
+<summary>v2.21.0-beta.19 / v2.20.0</summary>
+
 ### v2.21.0-beta.19
 
 **Sửa lỗi**
 - **codex** Sửa lỗi các chỉnh sửa tệp của tác nhân phụ Codex hiển thị `(+0 -0)` bằng cách lấy lại số dòng thêm/xóa và nội dung diff thật từ nhật ký phiên cục bộ, đồng thời hiển thị loại thao tác khi chưa có số dòng
-
-<details>
-<summary>v2.21.0-beta.18 / v2.20.0</summary>
 
 ### v2.21.0-beta.18
 

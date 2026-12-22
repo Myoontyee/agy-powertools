@@ -327,6 +327,12 @@ Die folgenden Erweiterungen werden unabhängig von Community-Autoren gepflegt un
 
 ## Changelog
 
+### v2.21.0-beta.22
+
+**Neue Funktionen**
+- **subagents** Bildanhänge über alle externen Subagenten-Backends hinweg unterstützt (Native Codex, Claude Code, bildfähige benutzerdefinierte KI-Anbieter und Begleitadapter mit Bildunterstützung), inklusive automatischer Erkennung der Bildfähigkeit und klaren Hinweisen bei rein textbasierten Modellen
+- **subagents** Bildauswahl, Einfügen von Screenshots und Drag-and-Drop in der Subagenten-Seitenleiste und Vollbildansicht ergänzt (bis zu 4 Bilder, je maximal 5 MB), samt Vorschau-Miniaturen im Verlauf und Vergrößerung per Klick
+
 ### v2.21.0-beta.21
 
 **Fehlerbehebungen**
@@ -351,13 +357,13 @@ Die folgenden Erweiterungen werden unabhängig von Community-Autoren gepflegt un
 - **companion** Kontingente von Begleitadaptern bei Einstellungsänderungen, Fensterfokus und nach Abschluss von Workern automatisch aktualisiert (PR #790)
 - **macos** Umbenannte oder neu paketierte Antigravity-Apps anhand der App-Kennung statt nur über den Dateinamen erkannt (PR #786)
 
+<details>
+<summary>v2.21.0-beta.19 / v2.20.0</summary>
+
 ### v2.21.0-beta.19
 
 **Fehlerbehebungen**
 - **codex** Fehlerhafte `(+0 -0)`-Anzeige bei Dateiänderungen durch Codex-Sub-Agenten behoben: echte hinzugefügte/entfernte Zeilen und Diffs werden aus lokalen Sitzungsprotokollen gelesen, ohne Werte wird stattdessen die Änderungsart angezeigt
-
-<details>
-<summary>v2.21.0-beta.18 / v2.20.0</summary>
 
 ### v2.21.0-beta.18
 

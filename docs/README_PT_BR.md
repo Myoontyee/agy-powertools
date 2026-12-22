@@ -327,6 +327,12 @@ As extensões abaixo são mantidas e publicadas de forma independente por autore
 
 ## Registro de alterações
 
+### v2.21.0-beta.22
+
+**Novidades**
+- **subagents** Suporte a anexos de imagem nos motores de subagentes externos (Native Codex, Claude Code, provedores de IA personalizados com visão e adaptadores complementares compatíveis), com detecção automática de suporte visual e mensagens claras para modelos apenas texto
+- **subagents** Adicionados seleção de imagens, colagem de capturas de tela e envio por arrastar e soltar no painel lateral e em tela cheia dos subagentes (até 4 imagens de 5 MB cada), com miniaturas nas mensagens enviadas e visualização ampliada ao clicar
+
 ### v2.21.0-beta.21
 
 **Correções**
@@ -351,13 +357,13 @@ As extensões abaixo são mantidas e publicadas de forma independente por autore
 - **companion** Atualização automática das cotas de adaptadores complementares ao alterar configurações, retornar o foco à janela ou concluir um worker (PR #790)
 - **macos** Detecção de pacotes Antigravity.app renomeados ou reempacotados pelo identificador do aplicativo em vez de apenas pelo nome do arquivo (PR #786)
 
+<details>
+<summary>v2.21.0-beta.19 / v2.20.0</summary>
+
 ### v2.21.0-beta.19
 
 **Correções**
 - **codex** Corrigida a exibição de `(+0 -0)` nas edições de arquivos do subagente Codex recuperando a contagem real de linhas e o diff dos registros locais da sessão, exibindo o tipo de operação quando a contagem não estiver disponível
-
-<details>
-<summary>v2.21.0-beta.18 / v2.20.0</summary>
 
 ### v2.21.0-beta.18
 
