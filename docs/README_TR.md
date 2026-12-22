@@ -327,6 +327,12 @@ Aşağıdaki uzantılar topluluk yazarları tarafından bağımsız olarak geli�
 
 ## Sürüm Notları
 
+### v2.21.0-beta.21
+
+**Hata Düzeltmeleri**
+- **overview** Kota yenilenirken etkin haftalık dönem aralığı korunarak Genel Bakış sayfasının bugünkü kullanım ile haftalık kullanım arasında gidip gelmesi düzeltildi
+- **quota** Önceki geçici 100% sıçramaları nedeniyle dönem ortasında sabitlenen haftalık kota kayıtları otomatik onarılarak tüketim geçmişi kaybolmadan tam hafta toplamları geri getirildi
+
 ### v2.21.0-beta.20
 
 **Yeni Özellikler**
@@ -350,6 +356,9 @@ Aşağıdaki uzantılar topluluk yazarları tarafından bağımsız olarak geli�
 **Hata Düzeltmeleri**
 - **codex** Codex harici alt ajanının dosya düzenlemelerinde `(+0 -0)` göstermesi düzeltildi: gerçek eklenen/silinen satır sayıları ve farklar yerel oturum kayıtlarından alınır, sayı yoksa işlem türü gösterilir
 
+<details>
+<summary>v2.21.0-beta.18 / v2.20.0</summary>
+
 ### v2.21.0-beta.18
 
 **Yeni Özellikler**
@@ -363,9 +372,6 @@ Aşağıdaki uzantılar topluluk yazarları tarafından bağımsız olarak geli�
 - **install** Windows kullanıcı klasörü ASCII dışı gerçek bir dizine bağlanan dizin bağlantısı olduğunda kurulum ve uygulama içi güncellemenin başarısız olması düzeltildi (#779)
 - **wsl** WSL2 ortamında Windows kullanıcı adı ASCII dışı karakter içerdiğinde hata ayıklama bağlantı noktası yolunun çözülememesi düzeltildi (PR #781)
 - **i18n** 13 dilin tamamında "Message from parent agent" sabit çevirisi düzeltildi (#784)
-
-<details>
-<summary>v2.21.0-beta.17 / v2.20.0</summary>
 
 ### v2.21.0-beta.17
 

@@ -327,6 +327,12 @@ Les extensions ci-dessous sont maintenues et publiées indépendamment par des a
 
 ## Historique des versions
 
+### v2.21.0-beta.21
+
+**Corrections**
+- **overview** Stabilisation de la fenêtre hebdomadaire active lors de l'actualisation du quota afin d'éviter le clignotement entre l'usage du jour et celui de la semaine sur la vue d'ensemble
+- **quota** Réparation automatique des enregistrements hebdomadaires verrouillés en milieu de cycle par d'anciens pics brefs à 100 %, restaurant les totaux de la semaine sans perdre l'historique de consommation
+
 ### v2.21.0-beta.20
 
 **Nouveautés**
@@ -350,6 +356,9 @@ Les extensions ci-dessous sont maintenues et publiées indépendamment par des a
 **Corrections**
 - **codex** Correction de l’affichage `(+0 -0)` lors des modifications de fichiers par le sous-agent Codex en récupérant les vraies lignes ajoutées/supprimées et le diff depuis les journaux locaux, avec affichage du type d’opération en l’absence de comptage
 
+<details>
+<summary>v2.21.0-beta.18 / v2.20.0</summary>
+
 ### v2.21.0-beta.18
 
 **Nouveautés**
@@ -363,9 +372,6 @@ Les extensions ci-dessous sont maintenues et publiées indépendamment par des a
 - **install** Prise en charge de l’installation et de la mise à jour sous Windows lorsque le dossier profil utilisateur est une jonction vers un dossier réel non ASCII (#779)
 - **wsl** Correction de la détection du port de débogage sous WSL2 lorsque le nom d’utilisateur Windows contient des caractères non ASCII (PR #781)
 - **i18n** Correction des traductions statiques de « Message from parent agent » dans les 13 langues (#784)
-
-<details>
-<summary>v2.21.0-beta.17 / v2.20.0</summary>
 
 ### v2.21.0-beta.17
 

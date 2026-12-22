@@ -327,6 +327,12 @@ As extensões abaixo são mantidas e publicadas de forma independente por autore
 
 ## Registro de alterações
 
+### v2.21.0-beta.21
+
+**Correções**
+- **overview** Mantém estável a janela semanal ativa durante a atualização de cota para evitar que a página Visão geral pisque entre o uso de hoje e o da semana inteira
+- **quota** Repara automaticamente registros de cota semanal fixados no meio do ciclo por saltos breves anteriores a 100%, restaurando os totais da semana inteira sem perder o histórico de consumo
+
 ### v2.21.0-beta.20
 
 **Novidades**
@@ -350,6 +356,9 @@ As extensões abaixo são mantidas e publicadas de forma independente por autore
 **Correções**
 - **codex** Corrigida a exibição de `(+0 -0)` nas edições de arquivos do subagente Codex recuperando a contagem real de linhas e o diff dos registros locais da sessão, exibindo o tipo de operação quando a contagem não estiver disponível
 
+<details>
+<summary>v2.21.0-beta.18 / v2.20.0</summary>
+
 ### v2.21.0-beta.18
 
 **Novidades**
@@ -363,9 +372,6 @@ As extensões abaixo são mantidas e publicadas de forma independente por autore
 - **install** Permitir instalação e atualização no Windows quando o perfil do usuário é uma junção de diretório apontando para uma pasta real não ASCII (#779)
 - **wsl** Corrigida a detecção da porta de depuração no WSL2 quando o nome de usuário do Windows contém caracteres não ASCII (PR #781)
 - **i18n** Corrigidas as traduções estáticas de "Message from parent agent" em todos os 13 idiomas (#784)
-
-<details>
-<summary>v2.21.0-beta.17 / v2.20.0</summary>
 
 ### v2.21.0-beta.17
 
