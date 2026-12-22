@@ -327,6 +327,24 @@ Các tiện ích dưới đây do tác giả cộng đồng duy trì và phát h
 
 ## Lịch sử phiên bản
 
+### v2.21.0-beta.20
+
+**Tính năng mới**
+- **cloud-sync** Thêm lưu trữ đối tượng tương thích S3 (Cloudflare R2, AWS S3, MinIO, Backblaze B2) cho đồng bộ đám mây với bộ chuyển đổi WebDAV/S3 trong Cài đặt và lưu khóa truy cập trong kho khóa hệ thống (#383, PR #787, PR #788)
+- **providers** Hỗ trợ header HTTP tùy chỉnh cho từng nhà cung cấp AI (`Name: value` mỗi dòng hoặc JSON) cho danh sách mô hình, kiểm tra kết nối, dịch, dự đoán ý định, cải thiện prompt và tác tử con ngoài, tự động gỡ khi chuyển hướng khác nguồn và che giá trị nhạy cảm trong lỗi (PR #798)
+- **plugins** Thêm Project Style (tùy chỉnh màu sắc, biểu tượng và huy hiệu theo dự án, PR #791) và Command Hang Guard (giới hạn thời gian chờ thông báo lệnh nền, PR #808) vào danh mục tiện ích cộng đồng
+
+**Sửa lỗi**
+- **settings** Đưa Ngôn ngữ đích lên đầu nhóm Dịch cùng với Công cụ dịch, bỏ các menu lặp lại trong ba khung con và ẩn khung tiêu đề rỗng khi không dùng mô hình AI (#807)
+- **quota** Khắc phục lỗi tính sai thời điểm bắt đầu chu kỳ hạn mức tuần do dao động nhẹ của giờ đặt lại, nhảy 100% thoáng qua hoặc khoảng trống sau khi đặt lại
+- **sidebar** Loại bỏ trạng thái đang chạy tồn đọng của hội thoại đã kết thúc và tác tử con cũ để hiệu ứng và huy hiệu thanh bên không bị kẹt (PR #792)
+- **sidebar** Tự động áp dụng lại giới hạn số hội thoại hiển thị mỗi dự án khi thanh bên gắn chậm sau lúc khởi động (#800, PR #804)
+- **drafts** Bỏ qua theo dõi gửi tạm thời cho menu lệnh gạch chéo và lệnh gạch chéo đơn để tránh cảnh báo nhầm chưa gửi (#797, PR #803)
+- **providers** Nâng giới hạn độ dài khóa API nhà cung cấp tùy chỉnh từ 512 lên 8192 ký tự và ghi cảnh báo khi bỏ qua mục lưu trữ bị lỗi (#801, PR #802)
+- **intent** Tăng ngân sách token đầu ra cho các mô hình suy luận Gemini trong dự đoán ý định để tránh gợi ý rỗng (#795, PR #796)
+- **companion** Tự động làm mới hạn mức bộ chuyển đổi đồng hành khi thay đổi cài đặt, khi cửa sổ lấy lại tiêu điểm hoặc sau khi tác vụ hoàn tất (PR #790)
+- **macos** Nhận diện các gói ứng dụng Antigravity đã đổi tên hoặc đóng gói lại bằng mã định danh ứng dụng thay vì chỉ theo tên tệp (PR #786)
+
 ### v2.21.0-beta.19
 
 **Sửa lỗi**
@@ -346,6 +364,9 @@ Các tiện ích dưới đây do tác giả cộng đồng duy trì và phát h
 - **wsl** Sửa lỗi tìm cổng gỡ lỗi trên WSL2 khi tên người dùng Windows chứa ký tự không phải ASCII (PR #781)
 - **i18n** Sửa bản dịch tĩnh cho "Message from parent agent" trên đủ 13 ngôn ngữ (#784)
 
+<details>
+<summary>v2.21.0-beta.17 / v2.20.0</summary>
+
 ### v2.21.0-beta.17
 
 **Tính năng mới**
@@ -353,9 +374,6 @@ Các tiện ích dưới đây do tác giả cộng đồng duy trì và phát h
 
 **Sửa lỗi**
 - **models** Gộp tên mô hình cũ "Gemini 4 X" và tên mới "Gemini X" thành một mục thống nhất trong Tổng quan, Yêu cầu, Bảng giá và bộ lọc (#771, PR #775)
-
-<details>
-<summary>v2.21.0-beta.16 / v2.20.0</summary>
 
 ### v2.21.0-beta.16
 

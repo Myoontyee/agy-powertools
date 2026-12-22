@@ -327,6 +327,24 @@ The extensions below are maintained and published independently by community aut
 
 ## Changelog
 
+### v2.21.0-beta.20
+
+**Features**
+- **cloud-sync** Add an S3-compatible object storage backend for Cloud Sync (Cloudflare R2, AWS S3, MinIO, Backblaze B2) with a backend switcher in Settings and system-keyring credential storage (#383, PR #787, PR #788)
+- **providers** Support custom HTTP request headers per custom AI provider (`Name: value` per line or JSON object) across model discovery, connection tests, translation, intent prediction, prompt enhancement, and external subagents, with cross-origin stripping and error redaction (PR #798)
+- **plugins** Add Project Style (per-project gradients, icons, and unread badges, PR #791) and Command Hang Guard (bounds background command notification timeouts to prevent silent stalls, PR #808) to the community companion extension directory
+
+**Bug Fixes**
+- **settings** Hoist the shared Target Language control to the top of the Translation group alongside Translation Engine, removing duplicate dropdowns and hiding the empty title drawer under non-AI engines (#807)
+- **quota** Fix weekly quota cycle start miscalculation caused by slight upstream reset-time drift, transient 100% blips, or idle gaps after a reset
+- **sidebar** Suppress stale running states from finished conversations and leftover subagents so sidebar running beams and badges do not stay stuck (PR #792)
+- **sidebar** Retry applying the per-project visible conversation limit when the sidebar mounts late after startup (#800, PR #804)
+- **drafts** Skip temporary send tracking for slash-command completion menus and bare slash commands so they no longer trigger false unsent warnings (#797, PR #803)
+- **providers** Raise the custom provider API key limit from 512 to 8192 characters and log a warning when skipping invalid stored entries (#801, PR #802)
+- **intent** Increase the output token budget for Gemini reasoning models in composer intent prediction so internal thinking does not leave empty suggestions (#795, PR #796)
+- **companion** Automatically refresh companion adapter quotas when settings change, when the window regains focus, or after a worker finishes (PR #790)
+- **macos** Detect renamed or repackaged Antigravity app bundles by app identifier rather than filename alone (PR #786)
+
 ### v2.21.0-beta.19
 
 **Bug Fixes**
@@ -346,6 +364,9 @@ The extensions below are maintained and published independently by community aut
 - **wsl** Fix WSL2 debug port discovery failing when the Windows username contains non-ASCII characters (PR #781)
 - **i18n** Add accurate static translations for "Message from parent agent" across all 13 languages (#784)
 
+<details>
+<summary>v2.21.0-beta.17 / v2.20.0</summary>
+
 ### v2.21.0-beta.17
 
 **Features**
@@ -353,9 +374,6 @@ The extensions below are maintained and published independently by community aut
 
 **Bug Fixes**
 - **models** Merge legacy "Gemini 4 X" and current "Gemini X" model names into one canonical entry across Overview, Requests, Pricing, and filters (#771, PR #775)
-
-<details>
-<summary>v2.21.0-beta.16 / v2.20.0</summary>
 
 ### v2.21.0-beta.16
 

@@ -327,6 +327,24 @@ Aşağıdaki uzantılar topluluk yazarları tarafından bağımsız olarak geli�
 
 ## Sürüm Notları
 
+### v2.21.0-beta.20
+
+**Yeni Özellikler**
+- **cloud-sync** Bulut eşitlemeye S3 uyumlu nesne depolama arka ucu (Cloudflare R2, AWS S3, MinIO, Backblaze B2) eklendi; Ayarlar içinde WebDAV/S3 arasında geçiş yapılabilir ve kimlik bilgileri sistem anahtarlığında saklanır (#383, PR #787, PR #788)
+- **providers** Özel yapay zeka sağlayıcıları için özel HTTP istek başlıkları (satır başına `Name: value` veya JSON nesnesi) eklendi; model listeleme, bağlantı testi, çeviri, niyet tahmini, istem geliştirme ve dış alt ajanlarda çalışır, kaynaklar arası yönlendirmelerde temizlenir ve hatalarda maskelenir (PR #798)
+- **plugins** Topluluk eklenti dizinine Project Style (proje bazlı renk geçişi, simge ve okunmamış rozeti, PR #791) ve Command Hang Guard (arka plan komut bildirim zaman aşımını sınırlar, PR #808) eklendi
+
+**Hata Düzeltmeleri**
+- **settings** Ortak hedef dil ayarı Çeviri grubunun üstüne çeviri motorunun yanına taşındı, üç alt paneldeki yinelenen seçiciler kaldırıldı ve yapay zeka dışı motorlarda boş başlık paneli gizlendi (#807)
+- **quota** Sıfırlama saati hafif kaydığında, geçici 100% sıçramalarında veya sıfırlama sonrası boşluklarda haftalık kota başlangıç zamanının yanlış hesaplanması düzeltildi
+- **sidebar** Tamamlanan sohbetlerden ve kalan alt ajanlardan gelen eski çalışma durumları bastırılarak kenar çubuğu efektlerinin ve rozetlerinin takılı kalması önlendi (PR #792)
+- **sidebar** Kenar çubuğu başlangıçta geç yüklendiğinde proje başına görünür sohbet sınırı otomatik olarak yeniden uygulandı (#800, PR #804)
+- **drafts** Eğik çizgi komut menüleri ve yalın eğik çizgi komutları geçici gönderim takibinden çıkarılarak yanlış gönderilmedi uyarıları önlendi (#797, PR #803)
+- **providers** Özel sağlayıcı API anahtarı uzunluk sınırı 512 karakterden 8192 karaktere çıkarıldı ve geçersiz kayıtlar atlandığında uyarı günlüğü eklendi (#801, PR #802)
+- **intent** Giriş niyeti tahmininde Gemini akıl yürütme modellerinin çıktı token bütçesi artırılarak boş öneri dönmesi düzeltildi (#795, PR #796)
+- **companion** Eşlikçi bağdaştırıcı kotaları ayar değişikliğinde, pencere odaklandığında ve iş parçacığı tamamlandığında otomatik yenilenir (PR #790)
+- **macos** Yeniden adlandırılmış veya yeniden paketlenmiş Antigravity.app paketleri yalnızca dosya adıyla değil uygulama kimliğiyle de tanınacak şekilde düzeltildi (PR #786)
+
 ### v2.21.0-beta.19
 
 **Hata Düzeltmeleri**
@@ -346,6 +364,9 @@ Aşağıdaki uzantılar topluluk yazarları tarafından bağımsız olarak geli�
 - **wsl** WSL2 ortamında Windows kullanıcı adı ASCII dışı karakter içerdiğinde hata ayıklama bağlantı noktası yolunun çözülememesi düzeltildi (PR #781)
 - **i18n** 13 dilin tamamında "Message from parent agent" sabit çevirisi düzeltildi (#784)
 
+<details>
+<summary>v2.21.0-beta.17 / v2.20.0</summary>
+
 ### v2.21.0-beta.17
 
 **Yeni Özellikler**
@@ -353,9 +374,6 @@ Aşağıdaki uzantılar topluluk yazarları tarafından bağımsız olarak geli�
 
 **Hata Düzeltmeleri**
 - **models** Eski "Gemini 4 X" ve güncel "Gemini X" model adları Özet, İstekler, Fiyatlar ve filtrelerde tek bir model altında birleştirildi (#771, PR #775)
-
-<details>
-<summary>v2.21.0-beta.16 / v2.20.0</summary>
 
 ### v2.21.0-beta.16
 

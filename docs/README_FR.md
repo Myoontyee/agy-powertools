@@ -327,6 +327,24 @@ Les extensions ci-dessous sont maintenues et publiées indépendamment par des a
 
 ## Historique des versions
 
+### v2.21.0-beta.20
+
+**Nouveautés**
+- **cloud-sync** Ajout d'un backend de stockage objet compatible S3 (Cloudflare R2, AWS S3, MinIO, Backblaze B2) dans la synchronisation cloud avec sélecteur WebDAV/S3 dans les réglages et clés stockées dans le trousseau système (#383, PR #787, PR #788)
+- **providers** Prise en charge des en-têtes HTTP personnalisés par fournisseur IA (`Name: value` par ligne ou objet JSON) pour la découverte de modèles, les tests, la traduction, la prédiction, l'amélioration de prompt et les sous-agents, avec suppression inter-origines et masquage dans les erreurs (PR #798)
+- **plugins** Ajout de Project Style (dégradés, icônes et badges par projet, PR #791) et Command Hang Guard (borne le délai de notification des commandes en arrière-plan, PR #808) au répertoire des extensions communautaires
+
+**Corrections**
+- **settings** Regroupement de la langue cible et du moteur de traduction en haut de la section Traduction, suppression des menus en double et masquage du tiroir vide hors moteur IA (#807)
+- **quota** Correction du calcul du début de cycle hebdomadaire lors de légères dérives de réinitialisation, de brefs pics à 100 % ou d'inactivité après réinitialisation
+- **sidebar** Suppression des états actifs résiduels des conversations terminées et des sous-agents inactifs afin d'éviter le blocage des indicateurs latéraux (PR #792)
+- **sidebar** Nouvelle tentative d'application de la limite de conversations par projet lorsque la barre latérale se monte tardivement au démarrage (#800, PR #804)
+- **drafts** Exclusion des menus de commandes slash et des commandes slash simples du suivi d'envoi temporaire pour éviter les faux avertissements de brouillon non envoyé (#797, PR #803)
+- **providers** Augmentation de la limite des clés API personnalisées de 512 à 8192 caractères et avertissement lors de l'ignorance d'entrées invalides (#801, PR #802)
+- **intent** Augmentation du budget de jetons de sortie des modèles de raisonnement Gemini pour éviter les suggestions d'intention vides (#795, PR #796)
+- **companion** Actualisation automatique des quotas des adaptateurs compagnons après changement de réglages, retour du focus ou fin d'exécution d'un worker (PR #790)
+- **macos** Détection des applications Antigravity renommées ou reconditionnées via leur identifiant d'application et non uniquement par nom de fichier (PR #786)
+
 ### v2.21.0-beta.19
 
 **Corrections**
@@ -346,6 +364,9 @@ Les extensions ci-dessous sont maintenues et publiées indépendamment par des a
 - **wsl** Correction de la détection du port de débogage sous WSL2 lorsque le nom d’utilisateur Windows contient des caractères non ASCII (PR #781)
 - **i18n** Correction des traductions statiques de « Message from parent agent » dans les 13 langues (#784)
 
+<details>
+<summary>v2.21.0-beta.17 / v2.20.0</summary>
+
 ### v2.21.0-beta.17
 
 **Nouveautés**
@@ -353,9 +374,6 @@ Les extensions ci-dessous sont maintenues et publiées indépendamment par des a
 
 **Corrections**
 - **models** Fusion des noms de modèles anciens « Gemini 4 X » et actuels « Gemini X » en une seule entrée dans Aperçu, Requêtes, Tarifs et les filtres (#771, PR #775)
-
-<details>
-<summary>v2.21.0-beta.16 / v2.20.0</summary>
 
 ### v2.21.0-beta.16
 

@@ -327,6 +327,24 @@ Die folgenden Erweiterungen werden unabhängig von Community-Autoren gepflegt un
 
 ## Changelog
 
+### v2.21.0-beta.20
+
+**Neue Funktionen**
+- **cloud-sync** S3-kompatibles Objektspeicher-Backend (Cloudflare R2, AWS S3, MinIO, Backblaze B2) für Cloud-Sync ergänzt, umschaltbar zwischen WebDAV und S3 in den Einstellungen mit Zugangsdaten im System-Schlüsselbund (#383, PR #787, PR #788)
+- **providers** Eigene HTTP-Anfrageheader pro benutzerdefiniertem KI-Anbieter (`Name: value` pro Zeile oder JSON-Objekt) für Modellabruf, Verbindungstests, Übersetzung, Eingabevorhersage, Prompt-Verbesserung und externe Subagenten mit Cross-Origin-Bereinigung und Fehlermaskierung (PR #798)
+- **plugins** Project Style (projektbezogene Farbverläufe, Symbole und Ungelesen-Badges, PR #791) und Command Hang Guard (begrenzt Benachrichtigungs-Timeouts für Hintergrundbefehle, PR #808) im Community-Erweiterungsverzeichnis ergänzt
+
+**Fehlerbehebungen**
+- **settings** Gemeinsame Zielsprache neben der Übersetzungs-Engine an den Anfang der Übersetzungsgruppe verschoben, doppelte Menüs entfernt und leere Titel-Schublade ohne KI-Engine ausgeblendet (#807)
+- **quota** Fehlberechnung des Wochenzyklus-Beginns bei leichten Reset-Zeitabweichungen, kurzen 100-%-Ausschlägen oder Leerlaufphasen nach einem Reset behoben
+- **sidebar** Veraltete Laufzustände abgeschlossener Chats und liegengebliebener Subagenten unterdrückt, sodass Seitenleisten-Effekte und Badges nicht hängen bleiben (PR #792)
+- **sidebar** Projektbezogenes Gesprächslimit beim verzögerten Einbinden der Seitenleiste nach dem Start automatisch erneut angewendet (#800, PR #804)
+- **drafts** Slash-Befehlsmenüs und reine Slash-Befehle von der temporären Sendeprüfung ausgenommen, um falsche Warnungen zu vermeiden (#797, PR #803)
+- **providers** Maximale Länge für benutzerdefinierte API-Schlüssel von 512 auf 8192 Zeichen erhöht und Warnung beim Überspringen ungültiger Einträge ergänzt (#801, PR #802)
+- **intent** Ausgabetoken-Budget für Gemini-Reasoning-Modelle bei der Eingabevorhersage erhöht, damit Vorschläge nicht leer bleiben (#795, PR #796)
+- **companion** Kontingente von Begleitadaptern bei Einstellungsänderungen, Fensterfokus und nach Abschluss von Workern automatisch aktualisiert (PR #790)
+- **macos** Umbenannte oder neu paketierte Antigravity-Apps anhand der App-Kennung statt nur über den Dateinamen erkannt (PR #786)
+
 ### v2.21.0-beta.19
 
 **Fehlerbehebungen**
@@ -346,6 +364,9 @@ Die folgenden Erweiterungen werden unabhängig von Community-Autoren gepflegt un
 - **wsl** Debug-Port-Erkennung unter WSL2 bei Windows-Benutzernamen mit Nicht-ASCII-Zeichen behoben (PR #781)
 - **i18n** Statische Übersetzungen für „Message from parent agent“ in allen 13 Sprachen korrigiert (#784)
 
+<details>
+<summary>v2.21.0-beta.17 / v2.20.0</summary>
+
 ### v2.21.0-beta.17
 
 **Neue Funktionen**
@@ -353,9 +374,6 @@ Die folgenden Erweiterungen werden unabhängig von Community-Autoren gepflegt un
 
 **Fehlerbehebungen**
 - **models** Ältere „Gemini 4 X“- und aktuelle „Gemini X“-Modellnamen in Übersicht, Anfragen, Preisen und Filtern zu einem gemeinsamen Eintrag zusammengeführt (#771, PR #775)
-
-<details>
-<summary>v2.21.0-beta.16 / v2.20.0</summary>
 
 ### v2.21.0-beta.16
 
