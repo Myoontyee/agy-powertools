@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, readFileSync, rmSync, statSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import vm from 'node:vm';
@@ -862,5 +862,122 @@ test('weekly quota cycleStartMs resists same-cycle resetTimeMs drift, transient 
     const active = JSON.parse(readFileSync(join(dir, 'quota-samples.json'), 'utf8')).find(s => !s.fullMarker && s.resetTimeMs === nextReset);
     assert.equal(active.clampedLastFullAt, undefined);
     assert.equal(active.cycleSummary.flags.includes('earlyReset'), false);
+  }
+
+  // 4. Pre-upgrade poisoned quota-samples.json (lastAt already past lastFullAt with clampedLastFullAt set) self-heals on first observe()
+  {
+    const dir = mkdtempSync(join(tmpdir(), 'agy-quota-preupgrade-heal-'));
+    t.after(() => rmSync(dir, { recursive: true, force: true }));
+    const nominalStart = BASE;
+    const reset = nominalStart + WEEK;
+    const blipAt = nominalStart + 2 * DAY;
+    const preReqs = Array.from({ length: 40 }, (_, i) => request(nominalStart + DAY + i * MINUTE));
+    const earlyPostReqs = [request(blipAt + HOUR)];
+    const laterPostReqs = Array.from({ length: 6 }, (_, i) => request(blipAt + 5 * HOUR + i * MINUTE));
+
+    // Seed an already-poisoned pre-upgrade history where lastAt (blipAt + 2h) > lastFullAt (blipAt)
+    writeFileSync(join(dir, 'quota-samples.json'), JSON.stringify([
+      {
+        id: `${EMAIL}::gemini-weekly`,
+        resetTimeMs: reset,
+        active: true,
+        lastAt: blipAt + 2 * HOUR,
+        clampedLastFullAt: blipAt,
+        curve: [
+          { atMs: nominalStart + HOUR, fraction: 0.99 },
+          { atMs: blipAt - 10 * MINUTE, fraction: 0.56 },
+          { atMs: blipAt + 2 * HOUR, fraction: 0.55 }
+        ],
+        checkpoints: [{ atMs: blipAt + 2 * HOUR, fraction: 0.55, observedCost: 1, observedTokens: 150_000, observedRequests: 1 }]
+      },
+      {
+        id: `${EMAIL}::gemini-weekly`,
+        fullMarker: true,
+        active: false,
+        lastFullAt: blipAt,
+        resetTimeMs: blipAt + WEEK
+      }
+    ]));
+
+    const tracker = createQuotaTracker(dir);
+    // Hours later, quota has dropped further to 0.45 with 7 post-blip requests, yet pre-blip curve proves blip was a glitch
+    const healed = tracker.observe(
+      [{ displayName: 'Gemini', buckets: [{ bucketId: 'gemini-weekly', window: 'weekly', remainingFraction: 0.45, resetTimeMs: reset }] }],
+      [...preReqs, ...earlyPostReqs, ...laterPostReqs],
+      RATES,
+      blipAt + 8 * HOUR,
+      EMAIL
+    ).estimates[0];
+
+    assert.equal(healed.cycleStartMs, nominalStart);
+    assert.equal(healed.observedRequests, 47);
+    const samples = JSON.parse(readFileSync(join(dir, 'quota-samples.json'), 'utf8'));
+    assert.equal(samples.some(s => s.fullMarker), false);
+    assert.equal(samples.length, 1);
+    assert.equal(samples[0].clampedLastFullAt, undefined);
+    assert.equal(samples[0].cycleSummary.flags.includes('earlyReset'), false);
+    assert.ok(samples[0].curve.some(pt => pt.atMs < blipAt), 'healing preserves pre-blip burn curve points');
+  }
+
+  // 5. Cold-start weekly 100% blip (zero pre-blip curve points) self-heals when deep usage + massive pre-blip local requests exist
+  {
+    const dir = mkdtempSync(join(tmpdir(), 'agy-quota-cold-blip-'));
+    t.after(() => rmSync(dir, { recursive: true, force: true }));
+    const nominalStart = BASE;
+    const reset = nominalStart + WEEK;
+    const blipAt = nominalStart + 45 * HOUR;
+    const preReqs = Array.from({ length: 50 }, (_, i) => request(nominalStart + 10 * HOUR + i * MINUTE));
+    const postReqs = [request(blipAt + 2 * HOUR)];
+
+    const tracker = createQuotaTracker(dir);
+    tracker.observe(
+      [{ displayName: 'Gemini', buckets: [{ bucketId: 'gemini-weekly', window: 'weekly', remainingFraction: 1, resetTimeMs: null }] }],
+      preReqs,
+      RATES,
+      blipAt,
+      EMAIL
+    );
+    const healed = tracker.observe(
+      [{ displayName: 'Gemini', buckets: [{ bucketId: 'gemini-weekly', window: 'weekly', remainingFraction: 0.55, resetTimeMs: reset }] }],
+      [...preReqs, ...postReqs],
+      RATES,
+      blipAt + 3 * HOUR,
+      EMAIL
+    ).estimates[0];
+
+    assert.equal(healed.cycleStartMs, nominalStart);
+    assert.equal(healed.observedRequests, 51);
+    const samples = JSON.parse(readFileSync(join(dir, 'quota-samples.json'), 'utf8'));
+    assert.equal(samples.some(s => s.fullMarker), false);
+  }
+
+  // 6. Unexpired weekly resetTimeMs drift > 6h (e.g. +12h) without quota rebound stays in the same cycle
+  {
+    const dir = mkdtempSync(join(tmpdir(), 'agy-quota-large-drift-'));
+    t.after(() => rmSync(dir, { recursive: true, force: true }));
+    const nominalStart = BASE;
+    const initialReset = nominalStart + WEEK;
+    const shiftedReset = initialReset + 12 * HOUR;
+    const earlyReqs = [14, 15, 16, 17].map(i => request(nominalStart + i * HOUR));
+    const laterReqs = [request(nominalStart + 2 * DAY + HOUR)];
+
+    const tracker = createQuotaTracker(dir);
+    tracker.observe(
+      [{ displayName: 'Gemini', buckets: [{ bucketId: 'gemini-weekly', window: 'weekly', remainingFraction: 0.56, resetTimeMs: initialReset }] }],
+      earlyReqs,
+      RATES,
+      nominalStart + 2 * DAY,
+      EMAIL
+    );
+    const afterShift = tracker.observe(
+      [{ displayName: 'Gemini', buckets: [{ bucketId: 'gemini-weekly', window: 'weekly', remainingFraction: 0.55, resetTimeMs: shiftedReset }] }],
+      [...earlyReqs, ...laterReqs],
+      RATES,
+      nominalStart + 2 * DAY + 2 * HOUR,
+      EMAIL
+    ).estimates[0];
+
+    assert.equal(afterShift.cycleStartMs, shiftedReset - WEEK);
+    assert.equal(afterShift.observedRequests, 5);
   }
 });
