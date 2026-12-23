@@ -3423,3 +3423,50 @@ test('Issue #793: sideQuestionSurface/sideQuestionTurns preserve global fiber(),
   adapter.dispose();
 });
 
+test('prompt rewrites keep file references and slash commands as real composer nodes', () => {
+  const text = value => ({ type: 'text', text: value });
+  const root = (...children) => ({ root: { type: 'root', children: [{ type: 'paragraph', children }] } });
+  const chip = (trigger, value, data) => ({ trigger, value, data: { data: JSON.stringify(data) }, type: 'contextScopeItemMention', version: 1 });
+  const file = chip('@', 'contextScopeItemMention', { file: { absoluteUri: 'file:///home/someone/secret-client/app%20one.js' } });
+  const slash = chip('/', 'compact', { slashCommand: { info: { name: 'compact' } } });
+  let content;
+  const editor = { getEditorState: () => ({ toJSON: () => content }), setEditorState(next) { content = next; return true; }, focus() {} };
+  const context = vm.createContext({
+    location: { pathname: '/' }, document: { querySelector: () => null, querySelectorAll: () => [] }, setTimeout, clearTimeout,
+    LN: items => JSON.stringify(root(...items.map(({ chunk }) => text(chunk.value)))),
+    IJ: (_, json) => JSON.parse(json)
+  });
+  vm.runInContext(readFileSync(new URL('../lib/native-client.js', import.meta.url), 'utf8'), context);
+  const adapter = context.__agyNativeAdapter;
+  const read = (...nodes) => { content = root(...nodes); return adapter.composerReferences(adapter.readComposerDraft(editor).snapshot); };
+  const nodes = () => JSON.parse(JSON.stringify(content.root.children[0].children));
+
+  // The model sees a readable token without the local path, and the original nodes come back around the new text.
+  let draft = read(slash, text(' fix '), file, text(' please'));
+  assert.equal(draft.text, '{{ref1}} fix {{ref2}} please');
+  assert.deepEqual(Array.from(draft.references, ref => ref.label), ['/compact', '@app one.js (file)']);
+  assert.equal(adapter.applyComposerRewrite('{{ref1}} Find why {{ ref2 }} fails.', draft.references, editor), ' Find why  fails.');
+  assert.deepEqual(nodes(), [slash, text(' Find why '), file, text(' fails.')]);
+
+  // A lost reference writes nothing. A leading slash command is put back first even if the model moved or dropped it.
+  draft = read(slash, text(' fix '), file);
+  const before = nodes();
+  assert.equal(adapter.applyComposerRewrite('{{ref1}} Fix the crash.', draft.references, editor), '');
+  assert.deepEqual(nodes(), before);
+  assert.equal(typeof adapter.applyComposerRewrite('Fix {{ref2}} with {{ref1}} now.', draft.references, editor), 'string');
+  assert.deepEqual(nodes(), [slash, text(' Fix '), file, text(' with now.')]);
+
+  // A repeated token becomes its label, so one reference never turns into two.
+  draft = read(text('fix '), file);
+  adapter.applyComposerRewrite('Fix {{ref1}}. Only {{ref1}}.', draft.references, editor);
+  assert.deepEqual(nodes(), [text('Fix '), file, text('. Only '), text('@app one.js (file)'), text('.')]);
+
+  // A typed command is protected too, a literal token in the draft does not collide, and plain drafts carry nothing.
+  draft = read(text('/plan add login'));
+  assert.equal(draft.text, '{{ref1}} add login');
+  assert.equal(adapter.applyComposerRewrite('Add a login page.', draft.references, editor), '/plan Add a login page.');
+  assert.equal(read(text('render {{ref1}} in '), file).text, 'render {{ref1}} in {{refx1}}');
+  assert.equal(read(text('look in /usr/bin')).references.length, 0);
+  assert.equal(read(text('/usr/bin/node crashes')).references.length, 0);
+  adapter.dispose();
+});
