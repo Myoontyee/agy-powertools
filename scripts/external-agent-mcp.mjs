@@ -1029,7 +1029,28 @@ export function createExternalAgentMcpServer({
     };
   }
 
-  async function waitOnBackgroundJob(job, { waitMs, signal, onProgress, waitOnly = false, notifyOnComplete, batchId = '', verifiedOwnerId = '' }) {
+  // Finds an armed batch that will wake the waiting conversation. A wake meant only for this worker
+  // moves to the conversation now waiting on it. A group batch stays with the conversation that made it.
+  function claimArmedBatch({ sessionId, runId, owner }) {
+    const armed = listArmedBatchesForSession({ dataDir, sessionId, runId });
+    const ownerId = owner?.verified && owner.source === 'pre-tool-hook' ? owner.conversationId : '';
+    if (!ownerId) return armed[0] || null;
+    const own = armed.find(batch => batch.ownerConversationId === ownerId);
+    if (own) return own;
+    const single = armed.find(batch => batch.autoSingleWorker === true);
+    if (!single) return null;
+    return createOrUpdateBatch({
+      dataDir,
+      batchId: single.batchId,
+      until: single.until,
+      ownerConversationId: ownerId,
+      ownerVerified: true,
+      autoSingleWorker: true,
+      now
+    });
+  }
+
+  async function waitOnBackgroundJob(job, { waitMs, signal, onProgress, waitOnly = false, notifyOnComplete, batchId = '', verifiedOwnerId = '', wakeOwner = null }) {
     const mayReturnQuestion = waitMs > 0 && !signal?.aborted && Boolean(verifiedOwnerId && verifiedOwnerId === job.questionOwnerId);
     if (mayReturnQuestion) job.questionWaiters += 1;
     job.activeWaiters += 1;
@@ -1083,25 +1104,25 @@ export function createExternalAgentMcpServer({
     const requestedBatchId = normalizeBatchId(batchId);
 
     let wakeInfo = null;
+    let ownBatchId = job.batchId || '';
     if (waitOnly && !requestedBatchId && effectiveNotify) {
-      const existingArmed = listArmedBatchesForSession({
-        dataDir,
-        sessionId: job.sessionId,
-        runId: job.runId
-      });
-      if (existingArmed.length > 0) {
+      const armed = claimArmedBatch({ sessionId: job.sessionId, runId: job.runId, owner: wakeOwner });
+      if (armed) {
         wakeInfo = {
-          batchId: existingArmed[0].batchId,
+          batchId: armed.batchId,
           wakeArmed: true,
           wakeMode: 'push',
           wakeFallbackReason: ''
         };
+      } else if (listArmedBatchesForSession({ dataDir, sessionId: job.sessionId, runId: job.runId }).length) {
+        // Another conversation's group is armed for this worker, so this one needs its own batch.
+        ownBatchId = '';
       }
     }
 
     if (!wakeInfo) {
-      const targetBatchId = requestedBatchId || job.batchId || '';
-      const isExplicitBatch = Boolean(requestedBatchId || (job.batchId && !job.autoSingleBatch));
+      const targetBatchId = requestedBatchId || ownBatchId;
+      const isExplicitBatch = Boolean(requestedBatchId || (ownBatchId && !job.autoSingleBatch));
       wakeInfo = await resolveWakePlan({
         batchId: targetBatchId,
         members: [{
@@ -1181,14 +1202,10 @@ export function createExternalAgentMcpServer({
     }
 
     const finalWorker = finalStatus?.found ? finalStatus.worker : latestWorker;
-    const existingArmed = listArmedBatchesForSession({
-      dataDir,
-      sessionId,
-      runId: finalWorker?.runId || ''
-    });
-    const wakeInfo = existingArmed.length > 0
+    const armed = claimArmedBatch({ sessionId, runId: finalWorker?.runId || '', owner: wakeOwner });
+    const wakeInfo = armed
       ? {
-          batchId: existingArmed[0].batchId,
+          batchId: armed.batchId,
           wakeArmed: true,
           wakeMode: 'push',
           wakeFallbackReason: ''
@@ -1713,7 +1730,8 @@ export function createExternalAgentMcpServer({
 
       const existingJob = getFreshBackgroundJob(cleanSessionId);
       if (existingJob) {
-        if (waitOwner.verified && !existingJob.ownerVerified) {
+        // The last conversation to wait on the worker is the one to wake.
+        if (waitOwner.verified && (!existingJob.ownerVerified || waitOwner.source === 'pre-tool-hook')) {
           existingJob.ownerVerified = true;
           existingJob.verifiedOwnerId = waitOwner.conversationId;
           existingJob.ownerSource = waitOwner.source;
@@ -1725,7 +1743,8 @@ export function createExternalAgentMcpServer({
           waitOnly: true,
           notifyOnComplete: hasNotifyArg ? notifyOnComplete : undefined,
           batchId: requestedBatchId,
-          verifiedOwnerId: canReadQuestion(waitOwner) ? waitOwner.conversationId : ''
+          verifiedOwnerId: canReadQuestion(waitOwner) ? waitOwner.conversationId : '',
+          wakeOwner: waitOwner
         });
       }
 
@@ -1757,14 +1776,10 @@ export function createExternalAgentMcpServer({
         return normalizeDiskSessionResult(cleanSessionId, diskDetail, worker);
       }
       if (waitMs === 0) {
-        const existingArmed = listArmedBatchesForSession({
-          dataDir,
-          sessionId: cleanSessionId,
-          runId: (worker || diskDetail)?.runId || ''
-        });
-        const wakeInfo = existingArmed.length > 0
+        const armed = claimArmedBatch({ sessionId: cleanSessionId, runId: (worker || diskDetail)?.runId || '', owner: waitOwner });
+        const wakeInfo = armed
           ? {
-              batchId: existingArmed[0].batchId,
+              batchId: armed.batchId,
               wakeArmed: true,
               wakeMode: 'push',
               wakeFallbackReason: ''
