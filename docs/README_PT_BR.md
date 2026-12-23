@@ -327,6 +327,17 @@ As extensões abaixo são mantidas e publicadas de forma independente por autore
 
 ## Registro de alterações
 
+### v2.21.0-beta.24
+
+**Novidades**
+- **intent** Previsão de intenção no campo de perguntas paralelas (`/btw`). Segue a opção de previsão de intenção existente, e `Tab` aceita a sugestão (#793, PR #811)
+- **docs** Adição de um guia em árabe (#566, PR #809)
+
+**Correções**
+- **translate** Correção da retradução completa dos blocos de raciocínio após o término. Os parágrafos já traduzidos são mantidos e apenas os que faltam são traduzidos (#822)
+- **remote-control** Correção da ausência de contexto, velocidade e uso em conversas longas do Remote Control. Em conversas extremamente longas, eles ainda podem não aparecer (PR #810)
+- **quota** Correção da interferência entre registros de cota semanal de contas diferentes quando o modo de várias contas está desativado e o e-mail da conta não está disponível (#814)
+
 ### v2.21.0-beta.23
 
 **Correções**
@@ -340,14 +351,14 @@ As extensões abaixo são mantidas e publicadas de forma independente por autore
 - **subagents** Suporte a anexos de imagem nos motores de subagentes externos (Native Codex, Claude Code, provedores de IA personalizados com visão e adaptadores complementares compatíveis), com detecção automática de suporte visual e mensagens claras para modelos apenas texto
 - **subagents** Adicionados seleção de imagens, colagem de capturas de tela e envio por arrastar e soltar no painel lateral e em tela cheia dos subagentes (até 4 imagens de 5 MB cada), com miniaturas nas mensagens enviadas e visualização ampliada ao clicar
 
+<details>
+<summary>v2.21.0-beta.21 / v2.20.0</summary>
+
 ### v2.21.0-beta.21
 
 **Correções**
 - **overview** Mantém estável a janela semanal ativa durante a atualização de cota para evitar que a página Visão geral pisque entre o uso de hoje e o da semana inteira
 - **quota** Repara automaticamente registros de cota semanal fixados no meio do ciclo por saltos breves anteriores a 100%, restaurando os totais da semana inteira sem perder o histórico de consumo
-
-<details>
-<summary>v2.21.0-beta.20 / v2.20.0</summary>
 
 ### v2.21.0-beta.20
 

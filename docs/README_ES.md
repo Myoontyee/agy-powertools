@@ -327,6 +327,17 @@ Las extensiones siguientes son mantenidas y publicadas de forma independiente po
 
 ## Registro de cambios
 
+### v2.21.0-beta.24
+
+**Novedades**
+- **intent** Predicción de intención en el cuadro de preguntas paralelas (`/btw`). Sigue el interruptor de predicción de intención existente y `Tab` acepta la sugerencia (#793, PR #811)
+- **docs** Se añade una guía en árabe (#566, PR #809)
+
+**Correcciones**
+- **translate** Se corrige la retraducción completa de los bloques de razonamiento al terminar. Los párrafos ya traducidos se conservan y solo se traducen los que faltan (#822)
+- **remote-control** Se corrige la falta de contexto, velocidad y uso en conversaciones largas de Remote Control. En conversaciones extremadamente largas aún pueden no mostrarse (PR #810)
+- **quota** Se corrige que los registros de cuota semanal de distintas cuentas se afectaran entre sí cuando el modo multicuenta está desactivado y no se puede leer el correo de la cuenta (#814)
+
 ### v2.21.0-beta.23
 
 **Correcciones**
@@ -340,14 +351,14 @@ Las extensiones siguientes son mantenidas y publicadas de forma independiente po
 - **subagents** Compatibilidad con imágenes adjuntas en todos los motores de subagentes externos (Native Codex, Claude Code, proveedores de IA personalizados con visión y adaptadores complementarios compatibles), con detección automática de capacidad visual y avisos claros cuando no se admiten imágenes
 - **subagents** Añadidos selector de imágenes, pegado de capturas y carga por arrastrar y soltar en el panel lateral y a pantalla completa de subagentes (hasta 4 imágenes de 5 MB cada una), con miniaturas en el historial y vista ampliada al hacer clic
 
+<details>
+<summary>v2.21.0-beta.21 / v2.20.0</summary>
+
 ### v2.21.0-beta.21
 
 **Correcciones**
 - **overview** Se mantiene estable el rango semanal activo al actualizar la cuota para evitar que la vista general parpadee entre el uso de hoy y el de toda la semana
 - **quota** Reparación automática de registros semanales fijados a mitad de ciclo por picos breves previos al 100 %, recuperando los totales de la semana completa sin perder el historial de consumo
-
-<details>
-<summary>v2.21.0-beta.20 / v2.20.0</summary>
 
 ### v2.21.0-beta.20
 

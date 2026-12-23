@@ -327,6 +327,17 @@ The extensions below are maintained and published independently by community aut
 
 ## Changelog
 
+### v2.21.0-beta.24
+
+**Features**
+- **intent** Support intent prediction in the Side Question (`/btw`) input. It follows the Composer Intent Prediction switch, and `Tab` accepts a suggestion (#793, PR #811)
+- **docs** Add an Arabic guide (#566, PR #809)
+
+**Bug Fixes**
+- **translate** Fix whole thinking blocks being translated again after thinking ends. Finished paragraphs are kept and only missing ones are translated (#822)
+- **remote-control** Fix long Remote Control conversations not showing context, speed, and usage. Extremely long conversations may still not show them (PR #810)
+- **quota** Fix weekly quota records of different accounts affecting each other when multi-account is off and the account email is unavailable (#814)
+
 ### v2.21.0-beta.23
 
 **Bug Fixes**
@@ -340,14 +351,14 @@ The extensions below are maintained and published independently by community aut
 - **subagents** Support image attachments across external subagent backends (Native Codex, Claude Code, vision-capable custom AI providers, and image-capable companion adapters) with automatic vision capability detection and clear fallback messages
 - **subagents** Add image picking, screenshot paste, and drag-and-drop uploads to the subagent drawer and full-screen composer (up to 4 images, 5 MB each) with sent-message thumbnails and click-to-zoom preview
 
+<details>
+<summary>v2.21.0-beta.21 / v2.20.0</summary>
+
 ### v2.21.0-beta.21
 
 **Bug Fixes**
 - **overview** Keep the active weekly cycle window steady during quota refreshes so the Overview page no longer flickers between today's usage and the full weekly range
 - **quota** Automatically repair weekly quota records previously pinned mid-cycle by transient 100% blips so full-week totals recover without losing burn history
-
-<details>
-<summary>v2.21.0-beta.20 / v2.20.0</summary>
 
 ### v2.21.0-beta.20
 

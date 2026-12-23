@@ -327,6 +327,17 @@ Các tiện ích dưới đây do tác giả cộng đồng duy trì và phát h
 
 ## Lịch sử phiên bản
 
+### v2.21.0-beta.24
+
+**Tính năng mới**
+- **intent** Hỗ trợ dự đoán ý định trong ô nhập câu hỏi phụ (`/btw`). Tính năng dùng chung công tắc dự đoán ý định hiện có, nhấn `Tab` để chấp nhận gợi ý (#793, PR #811)
+- **docs** Thêm hướng dẫn tiếng Ả Rập (#566, PR #809)
+
+**Sửa lỗi**
+- **translate** Sửa lỗi toàn bộ khối suy nghĩ bị dịch lại sau khi suy nghĩ kết thúc. Các đoạn đã dịch được giữ lại và chỉ dịch phần còn thiếu (#822)
+- **remote-control** Sửa lỗi cuộc trò chuyện Remote Control dài không hiển thị ngữ cảnh, tốc độ và mức sử dụng. Cuộc trò chuyện cực dài vẫn có thể không hiển thị (PR #810)
+- **quota** Sửa lỗi bản ghi hạn mức tuần của các tài khoản khác nhau ảnh hưởng lẫn nhau khi tắt chế độ nhiều tài khoản và không đọc được email tài khoản (#814)
+
 ### v2.21.0-beta.23
 
 **Sửa lỗi**
@@ -340,14 +351,14 @@ Các tiện ích dưới đây do tác giả cộng đồng duy trì và phát h
 - **subagents** Hỗ trợ đính kèm ảnh trên các nền tảng tác tử con ngoài (Native Codex, Claude Code, nhà cung cấp AI tùy chỉnh hỗ trợ hình ảnh và bộ chuyển đổi đồng hành có hỗ trợ ảnh), tự động nhận diện khả năng xử lý ảnh và hiển thị thông báo rõ ràng khi mô hình chỉ hỗ trợ văn bản
 - **subagents** Bổ sung chọn ảnh, dán ảnh chụp màn hình và kéo thả ảnh trong khung nhập liệu của bảng tác tử con (tối đa 4 ảnh, mỗi ảnh không quá 5 MB), kèm ảnh thu nhỏ trong lịch sử và xem phóng to khi nhấp
 
+<details>
+<summary>v2.21.0-beta.21 / v2.20.0</summary>
+
 ### v2.21.0-beta.21
 
 **Sửa lỗi**
 - **overview** Giữ ổn định khoảng chu kỳ tuần hiện tại khi làm mới hạn mức để trang Tổng quan không còn nhấp nháy qua lại giữa thống kê trong ngày và cả tuần
 - **quota** Tự động khắc phục các bản ghi hạn mức tuần trước đây bị ghim sai giữa chu kỳ do nhảy 100% thoáng qua, khôi phục thống kê đủ tuần mà không làm mất lịch sử tiêu thụ
-
-<details>
-<summary>v2.21.0-beta.20 / v2.20.0</summary>
 
 ### v2.21.0-beta.20
 

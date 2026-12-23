@@ -327,6 +327,17 @@ Die folgenden Erweiterungen werden unabhängig von Community-Autoren gepflegt un
 
 ## Changelog
 
+### v2.21.0-beta.24
+
+**Neue Funktionen**
+- **intent** Absichtsvorhersage im Eingabefeld für Nebenfragen (`/btw`). Sie folgt dem vorhandenen Schalter für die Absichtsvorhersage, `Tab` übernimmt den Vorschlag (#793, PR #811)
+- **docs** Arabische Anleitung hinzugefügt (#566, PR #809)
+
+**Fehlerbehebungen**
+- **translate** Denkblöcke werden nach dem Ende des Denkvorgangs nicht mehr vollständig neu übersetzt. Fertige Absätze bleiben erhalten, nur fehlende werden übersetzt (#822)
+- **remote-control** Fehlende Anzeige von Kontext, Geschwindigkeit und Nutzung in langen Remote-Control-Unterhaltungen behoben. Bei extrem langen Unterhaltungen kann sie weiterhin fehlen (PR #810)
+- **quota** Wochenkontingent-Einträge verschiedener Konten beeinflussen sich nicht mehr gegenseitig, wenn die Mehrkontenfunktion aus und die Konto-E-Mail nicht verfügbar ist (#814)
+
 ### v2.21.0-beta.23
 
 **Fehlerbehebungen**
@@ -340,14 +351,14 @@ Die folgenden Erweiterungen werden unabhängig von Community-Autoren gepflegt un
 - **subagents** Bildanhänge über alle externen Subagenten-Backends hinweg unterstützt (Native Codex, Claude Code, bildfähige benutzerdefinierte KI-Anbieter und Begleitadapter mit Bildunterstützung), inklusive automatischer Erkennung der Bildfähigkeit und klaren Hinweisen bei rein textbasierten Modellen
 - **subagents** Bildauswahl, Einfügen von Screenshots und Drag-and-Drop in der Subagenten-Seitenleiste und Vollbildansicht ergänzt (bis zu 4 Bilder, je maximal 5 MB), samt Vorschau-Miniaturen im Verlauf und Vergrößerung per Klick
 
+<details>
+<summary>v2.21.0-beta.21 / v2.20.0</summary>
+
 ### v2.21.0-beta.21
 
 **Fehlerbehebungen**
 - **overview** Aktives Wochenzeitfenster beim Aktualisieren des Kontingents stabil gehalten, sodass die Übersicht nicht mehr zwischen Tages- und Wochenverbrauch flackert
 - **quota** Zuvor durch kurze 100-%-Ausschläge mitten im Zyklus fixierte Wochenkontingent-Einträge automatisch repariert, sodass der gesamte Wochenverbrauch ohne Verlust der Verlaufskurve wiederhergestellt wird
-
-<details>
-<summary>v2.21.0-beta.20 / v2.20.0</summary>
 
 ### v2.21.0-beta.20
 
