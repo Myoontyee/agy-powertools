@@ -327,6 +327,15 @@ Các tiện ích dưới đây do tác giả cộng đồng duy trì và phát h
 
 ## Lịch sử phiên bản
 
+### v2.21.0-beta.25
+
+**Sửa lỗi**
+- **prompt-enhance** Sửa lỗi cải thiện câu lệnh làm mất tham chiếu `@tệp` và lệnh gạch chéo. Câu hỏi vẫn là câu hỏi, không biến thành yêu cầu sửa mã
+- **overview** Sửa lỗi bảng tổng quan biến mất sau khi di chuyển cửa sổ giữa các màn hình có tỷ lệ hiển thị khác nhau (PR #832)
+- **proxy** Sửa lỗi proxy chỉ có mật khẩu bị mất mật khẩu và không kết nối được sau khi khởi động lại trong ứng dụng (PR #827)
+- **subagents** Sửa lỗi cuộc trò chuyện ban đầu bị đánh thức khi cuộc trò chuyện khác đã tiếp quản việc chờ tác nhân phụ bên ngoài (#828)
+- **drafts** Sửa cảnh báo sai về việc không xác nhận được đã gửi sau khi gửi tin nhắn có danh sách, tiêu đề hoặc trích dẫn (PR #831)
+
 ### v2.21.0-beta.24
 
 **Tính năng mới**
@@ -345,14 +354,14 @@ Các tiện ích dưới đây do tác giả cộng đồng duy trì và phát h
 - **i18n** Hỗ trợ giao diện đa ngôn ngữ chính thức của Antigravity 2.42+ / 2.43.0 cho đồng bộ kiểu nhóm thanh bên, menu chuột phải, sao chép chỉ câu trả lời cuối, đọc trạng thái phiên trực tiếp và nhận diện nhãn thời lượng tiếng Thổ Nhĩ Kỳ (PR #821)
 - **subagents** Khắc phục lỗi kiểm tra đường dẫn ảnh tương đối trên macOS khi thư mục làm việc nằm trong đường dẫn liên kết tượng trưng
 
+<details>
+<summary>v2.21.0-beta.22 / v2.20.0</summary>
+
 ### v2.21.0-beta.22
 
 **Tính năng mới**
 - **subagents** Hỗ trợ đính kèm ảnh trên các nền tảng tác tử con ngoài (Native Codex, Claude Code, nhà cung cấp AI tùy chỉnh hỗ trợ hình ảnh và bộ chuyển đổi đồng hành có hỗ trợ ảnh), tự động nhận diện khả năng xử lý ảnh và hiển thị thông báo rõ ràng khi mô hình chỉ hỗ trợ văn bản
 - **subagents** Bổ sung chọn ảnh, dán ảnh chụp màn hình và kéo thả ảnh trong khung nhập liệu của bảng tác tử con (tối đa 4 ảnh, mỗi ảnh không quá 5 MB), kèm ảnh thu nhỏ trong lịch sử và xem phóng to khi nhấp
-
-<details>
-<summary>v2.21.0-beta.21 / v2.20.0</summary>
 
 ### v2.21.0-beta.21
 

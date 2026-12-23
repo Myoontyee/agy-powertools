@@ -327,6 +327,15 @@ Les extensions ci-dessous sont maintenues et publiées indépendamment par des a
 
 ## Historique des versions
 
+### v2.21.0-beta.25
+
+**Corrections**
+- **prompt-enhance** L'amélioration du prompt ne supprime plus les références `@fichier` ni les commandes slash. Une question reste une question et ne devient plus une demande de modification du code
+- **overview** Correction de la disparition du panneau Vue d'ensemble après le déplacement de la fenêtre entre des écrans de mise à l'échelle différente (PR #832)
+- **proxy** Correction des proxys avec mot de passe seul, qui perdaient leur mot de passe et ne se connectaient plus après un redémarrage depuis l'application (PR #827)
+- **subagents** Correction du réveil de la conversation d'origine alors qu'une autre conversation avait pris le relais de l'attente d'un sous-agent externe (#828)
+- **drafts** Correction d'un faux avertissement d'envoi non confirmé après l'envoi de messages contenant des listes, des titres ou des citations (PR #831)
+
 ### v2.21.0-beta.24
 
 **Nouveautés**
@@ -345,14 +354,14 @@ Les extensions ci-dessous sont maintenues et publiées indépendamment par des a
 - **i18n** Compatibilité avec l'interface multilingue officielle d'Antigravity 2.42+ / 2.43.0 pour le style des groupes de la barre latérale, le menu contextuel, la copie de la réponse finale seule, l'état en direct et les libellés de durée en turc (PR #821)
 - **subagents** Correction de la validation des chemins relatifs d'images sous macOS lorsque l'espace de travail se trouve dans un répertoire lié par lien symbolique
 
+<details>
+<summary>v2.21.0-beta.22 / v2.20.0</summary>
+
 ### v2.21.0-beta.22
 
 **Nouveautés**
 - **subagents** Prise en charge des images jointes sur tous les moteurs de sous-agents externes (Native Codex, Claude Code, fournisseurs IA personnalisés compatibles vision et adaptateurs compagnons déclarant le support d'images) avec détection automatique et messages de secours clairs
 - **subagents** Ajout de la sélection d'images, du collage de captures d'écran et du glisser-déposer dans le tiroir et le panneau plein écran des sous-agents (jusqu'à 4 images de 5 Mo chacune), avec miniatures dans l'historique et aperçu agrandi au clic
-
-<details>
-<summary>v2.21.0-beta.21 / v2.20.0</summary>
 
 ### v2.21.0-beta.21
 

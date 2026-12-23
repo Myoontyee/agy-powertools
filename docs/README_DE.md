@@ -327,6 +327,15 @@ Die folgenden Erweiterungen werden unabhängig von Community-Autoren gepflegt un
 
 ## Changelog
 
+### v2.21.0-beta.25
+
+**Fehlerbehebungen**
+- **prompt-enhance** Die Prompt-Verbesserung entfernt keine `@Datei`-Verweise und Slash-Befehle mehr. Fragen bleiben Fragen und werden nicht zu Änderungsaufträgen
+- **overview** Das Übersichtsfenster verschwindet nicht mehr, wenn das Fenster zwischen Bildschirmen mit unterschiedlicher Skalierung verschoben wird (PR #832)
+- **proxy** Proxys nur mit Passwort verlieren ihr Passwort nach einem Neustart aus der App nicht mehr und verbinden sich wieder (PR #827)
+- **subagents** Es wird nicht mehr die ursprüngliche Unterhaltung geweckt, wenn eine andere das Warten auf einen externen Subagenten übernommen hat (#828)
+- **drafts** Falsche Warnung über einen unbestätigten Versand nach Nachrichten mit Listen, Überschriften oder Zitaten behoben (PR #831)
+
 ### v2.21.0-beta.24
 
 **Neue Funktionen**
@@ -345,14 +354,14 @@ Die folgenden Erweiterungen werden unabhängig von Community-Autoren gepflegt un
 - **i18n** Unterstützung der offiziellen mehrsprachigen Oberfläche in Antigravity 2.42+ / 2.43.0 für Seitenleisten-Gruppenstile, Kontextmenüs, Nur finale Antwort kopieren, Live-Statuserkennung und türkische Dauer-Labels (PR #821)
 - **subagents** Korrektur der Pfadprüfung für relative Bildanhänge unter macOS bei symbolisch verknüpften Arbeitsverzeichnissen
 
+<details>
+<summary>v2.21.0-beta.22 / v2.20.0</summary>
+
 ### v2.21.0-beta.22
 
 **Neue Funktionen**
 - **subagents** Bildanhänge über alle externen Subagenten-Backends hinweg unterstützt (Native Codex, Claude Code, bildfähige benutzerdefinierte KI-Anbieter und Begleitadapter mit Bildunterstützung), inklusive automatischer Erkennung der Bildfähigkeit und klaren Hinweisen bei rein textbasierten Modellen
 - **subagents** Bildauswahl, Einfügen von Screenshots und Drag-and-Drop in der Subagenten-Seitenleiste und Vollbildansicht ergänzt (bis zu 4 Bilder, je maximal 5 MB), samt Vorschau-Miniaturen im Verlauf und Vergrößerung per Klick
-
-<details>
-<summary>v2.21.0-beta.21 / v2.20.0</summary>
 
 ### v2.21.0-beta.21
 

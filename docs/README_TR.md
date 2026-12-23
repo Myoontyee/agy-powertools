@@ -327,6 +327,15 @@ Aşağıdaki uzantılar topluluk yazarları tarafından bağımsız olarak geli�
 
 ## Sürüm Notları
 
+### v2.21.0-beta.25
+
+**Hata Düzeltmeleri**
+- **prompt-enhance** İstem geliştirme artık `@dosya` başvurularını ve eğik çizgi komutlarını kaybetmiyor. Sorular soru olarak kalır, kod değiştirme isteğine dönüşmez
+- **overview** Pencere farklı ölçekli ekranlar arasında taşındığında Genel Bakış panelinin kaybolması düzeltildi (PR #832)
+- **proxy** Yalnızca parola içeren proxylerin uygulama içi yeniden başlatmadan sonra parolayı kaybedip bağlanamaması düzeltildi (PR #827)
+- **subagents** Harici alt ajanı beklemeyi başka bir konuşma devraldığında yine de ilk konuşmanın uyandırılması düzeltildi (#828)
+- **drafts** Liste, başlık veya alıntı içeren mesajlardan sonra çıkan yanlış gönderim doğrulanamadı uyarısı düzeltildi (PR #831)
+
 ### v2.21.0-beta.24
 
 **Yeni Özellikler**
@@ -345,14 +354,14 @@ Aşağıdaki uzantılar topluluk yazarları tarafından bağımsız olarak geli�
 - **i18n** Antigravity 2.42+ / 2.43.0 resmi çok dilli arayüzünde kenar çubuğu grup stili eşitleme, sağ tık menüsü, yalnızca son yanıtı kopyalama, canlı oturum durumu algılama ve Türkçe süre etiketi eşleştirme düzeltildi (PR #821)
 - **subagents** macOS üzerinde çalışma alanı sembolik bağlantı dizininde olduğunda harici alt ajan göreli görsel yolu doğrulamasının hatalı uyarı vermesi düzeltildi
 
+<details>
+<summary>v2.21.0-beta.22 / v2.20.0</summary>
+
 ### v2.21.0-beta.22
 
 **Yeni Özellikler**
 - **subagents** Harici alt ajan arka uçlarında (Native Codex, Claude Code, görsel destekli özel yapay zeka sağlayıcıları ve görsel destekleyen eşlikçi bağdaştırıcılar) görsel ekleme desteği eklendi; modelin görsel giriş yeteneği otomatik algılanır ve yalnızca metin destekleyen modellerde açık uyarı gösterilir
 - **subagents** Alt ajan yan paneli ve tam ekran giriş kutusuna görsel seçme, ekran görüntüsü yapıştırma ve sürükle bırak yükleme (mesaj başına en fazla 4 görsel, her biri 5 MB sınırıyla), gönderilen mesaj küçük resimleri ve tıklayarak büyütme önizlemesi eklendi
-
-<details>
-<summary>v2.21.0-beta.21 / v2.20.0</summary>
 
 ### v2.21.0-beta.21
 

@@ -327,6 +327,15 @@ Las extensiones siguientes son mantenidas y publicadas de forma independiente po
 
 ## Registro de cambios
 
+### v2.21.0-beta.25
+
+**Correcciones**
+- **prompt-enhance** La mejora de prompts ya no elimina las referencias `@archivo` ni los comandos de barra. Las preguntas siguen siendo preguntas y no se convierten en peticiones de cambiar código
+- **overview** Se corrige la desaparición del panel de resumen al mover la ventana entre pantallas con distinta escala (PR #832)
+- **proxy** Se corrige que los proxies con solo contraseña la perdieran y no conectaran tras reiniciar desde la aplicación (PR #827)
+- **subagents** Se corrige que se reactivara la conversación original cuando otra había asumido la espera de un subagente externo (#828)
+- **drafts** Se corrige un aviso falso de envío no confirmado tras enviar mensajes con listas, títulos o citas (PR #831)
+
 ### v2.21.0-beta.24
 
 **Novedades**
@@ -345,14 +354,14 @@ Las extensiones siguientes son mantenidas y publicadas de forma independiente po
 - **i18n** Compatibilidad con la interfaz multilingüe oficial de Antigravity 2.42+ / 2.43.0 para estilos de grupos laterales, menú contextual, copiar solo la respuesta final, estado en vivo y etiquetas de duración en turco (PR #821)
 - **subagents** Corrección de la validación de rutas relativas de imágenes en macOS cuando el espacio de trabajo está en un directorio con enlace simbólico
 
+<details>
+<summary>v2.21.0-beta.22 / v2.20.0</summary>
+
 ### v2.21.0-beta.22
 
 **Novedades**
 - **subagents** Compatibilidad con imágenes adjuntas en todos los motores de subagentes externos (Native Codex, Claude Code, proveedores de IA personalizados con visión y adaptadores complementarios compatibles), con detección automática de capacidad visual y avisos claros cuando no se admiten imágenes
 - **subagents** Añadidos selector de imágenes, pegado de capturas y carga por arrastrar y soltar en el panel lateral y a pantalla completa de subagentes (hasta 4 imágenes de 5 MB cada una), con miniaturas en el historial y vista ampliada al hacer clic
-
-<details>
-<summary>v2.21.0-beta.21 / v2.20.0</summary>
 
 ### v2.21.0-beta.21
 
