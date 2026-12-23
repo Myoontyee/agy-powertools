@@ -8,7 +8,7 @@
     <a href="https://github.com/WhiteBr1ck/agy-powertools/releases"><img src="https://img.shields.io/github/v/release/WhiteBr1ck/agy-powertools?label=Release&color=2563eb" height="20" alt="Release" /></a>
     <a href="https://github.com/WhiteBr1ck/agy-powertools/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/WhiteBr1ck/agy-powertools/ci.yml?label=CI" height="20" alt="CI" /></a>
     <a href="../LICENSE"><img src="https://img.shields.io/github/license/WhiteBr1ck/agy-powertools?label=License&color=16a34a" height="20" alt="MIT License" /></a>
-    <img src="https://img.shields.io/badge/Antigravity-2.33--2.42%2B-0f172a" height="20" alt="Antigravity 2.33-2.42+" />
+    <img src="https://img.shields.io/badge/Antigravity-2.33--2.43%2B-0f172a" height="20" alt="Antigravity 2.33-2.43+" />
     <img src="https://img.shields.io/badge/Node.js-%3E%3D22.13-339933" height="20" alt="Node.js >= 22.13" />
     <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20WSL2-475569" height="20" alt="Platform" />
   </p>
@@ -327,6 +327,13 @@ sh ./install.sh
 
 ## История изменений
 
+### v2.21.0-beta.23
+
+**Исправления**
+- **compat** Адаптация к измененной структуре строк настроек в Antigravity 2.43.0, исправляющая срабатывание защиты совместимости, из-за которого плагин не загружался после обновления (#817, #819, PR #812)
+- **i18n** Поддержка официального многоязычного интерфейса Antigravity 2.42+ / 2.43.0 для стилей групп боковой панели, контекстного меню, копирования только итогового ответа, отслеживания состояния сессии и турецких меток длительности (PR #821)
+- **subagents** Исправлена проверка относительных путей к изображениям на macOS, если рабочая область находится в каталоге с символической ссылкой
+
 ### v2.21.0-beta.22
 
 **Новые функции**
@@ -338,6 +345,9 @@ sh ./install.sh
 **Исправления**
 - **overview** Активное окно недельной квоты сохраняется во время обновления данных, чтобы на вкладке обзора статистика не мигала между расходом за сегодня и за всю неделю
 - **quota** Автоматически исправляются записи недельной квоты, ранее сдвинутые на середину цикла из-за кратковременных скачков до 100 %, с восстановлением итогов за всю неделю без потери кривой расхода
+
+<details>
+<summary>v2.21.0-beta.20 / v2.20.0</summary>
 
 ### v2.21.0-beta.20
 
@@ -356,9 +366,6 @@ sh ./install.sh
 - **intent** Увеличен лимит выходных токенов для рассуждающих моделей Gemini в прогнозе ввода, чтобы подсказки не возвращались пустыми (#795, PR #796)
 - **companion** Квоты сопутствующих адаптеров теперь автоматически обновляются при изменении настроек, возврате фокуса окна и завершении воркеров (PR #790)
 - **macos** Распознавание переименованных и перепакованных пакетов Antigravity.app выполняется по идентификатору приложения, а не только по имени файла (PR #786)
-
-<details>
-<summary>v2.21.0-beta.19 / v2.20.0</summary>
 
 ### v2.21.0-beta.19
 

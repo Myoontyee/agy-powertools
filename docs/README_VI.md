@@ -8,7 +8,7 @@
     <a href="https://github.com/WhiteBr1ck/agy-powertools/releases"><img src="https://img.shields.io/github/v/release/WhiteBr1ck/agy-powertools?label=Release&color=2563eb" height="20" alt="Release" /></a>
     <a href="https://github.com/WhiteBr1ck/agy-powertools/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/WhiteBr1ck/agy-powertools/ci.yml?label=CI" height="20" alt="CI" /></a>
     <a href="../LICENSE"><img src="https://img.shields.io/github/license/WhiteBr1ck/agy-powertools?label=License&color=16a34a" height="20" alt="MIT License" /></a>
-    <img src="https://img.shields.io/badge/Antigravity-2.33--2.42%2B-0f172a" height="20" alt="Antigravity 2.33-2.42+" />
+    <img src="https://img.shields.io/badge/Antigravity-2.33--2.43%2B-0f172a" height="20" alt="Antigravity 2.33-2.43+" />
     <img src="https://img.shields.io/badge/Node.js-%3E%3D22.13-339933" height="20" alt="Node.js >= 22.13" />
     <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20WSL2-475569" height="20" alt="Platform" />
   </p>
@@ -327,6 +327,13 @@ Các tiện ích dưới đây do tác giả cộng đồng duy trì và phát h
 
 ## Lịch sử phiên bản
 
+### v2.21.0-beta.23
+
+**Sửa lỗi**
+- **compat** Tương thích với cấu trúc dòng cài đặt mới của Antigravity 2.43.0, khắc phục lỗi cơ chế bảo vệ tương thích chặn nạp tiện ích sau khi cập nhật (#817, #819, PR #812)
+- **i18n** Hỗ trợ giao diện đa ngôn ngữ chính thức của Antigravity 2.42+ / 2.43.0 cho đồng bộ kiểu nhóm thanh bên, menu chuột phải, sao chép chỉ câu trả lời cuối, đọc trạng thái phiên trực tiếp và nhận diện nhãn thời lượng tiếng Thổ Nhĩ Kỳ (PR #821)
+- **subagents** Khắc phục lỗi kiểm tra đường dẫn ảnh tương đối trên macOS khi thư mục làm việc nằm trong đường dẫn liên kết tượng trưng
+
 ### v2.21.0-beta.22
 
 **Tính năng mới**
@@ -338,6 +345,9 @@ Các tiện ích dưới đây do tác giả cộng đồng duy trì và phát h
 **Sửa lỗi**
 - **overview** Giữ ổn định khoảng chu kỳ tuần hiện tại khi làm mới hạn mức để trang Tổng quan không còn nhấp nháy qua lại giữa thống kê trong ngày và cả tuần
 - **quota** Tự động khắc phục các bản ghi hạn mức tuần trước đây bị ghim sai giữa chu kỳ do nhảy 100% thoáng qua, khôi phục thống kê đủ tuần mà không làm mất lịch sử tiêu thụ
+
+<details>
+<summary>v2.21.0-beta.20 / v2.20.0</summary>
 
 ### v2.21.0-beta.20
 
@@ -356,9 +366,6 @@ Các tiện ích dưới đây do tác giả cộng đồng duy trì và phát h
 - **intent** Tăng ngân sách token đầu ra cho các mô hình suy luận Gemini trong dự đoán ý định để tránh gợi ý rỗng (#795, PR #796)
 - **companion** Tự động làm mới hạn mức bộ chuyển đổi đồng hành khi thay đổi cài đặt, khi cửa sổ lấy lại tiêu điểm hoặc sau khi tác vụ hoàn tất (PR #790)
 - **macos** Nhận diện các gói ứng dụng Antigravity đã đổi tên hoặc đóng gói lại bằng mã định danh ứng dụng thay vì chỉ theo tên tệp (PR #786)
-
-<details>
-<summary>v2.21.0-beta.19 / v2.20.0</summary>
 
 ### v2.21.0-beta.19
 

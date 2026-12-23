@@ -8,7 +8,7 @@
     <a href="https://github.com/WhiteBr1ck/agy-powertools/releases"><img src="https://img.shields.io/github/v/release/WhiteBr1ck/agy-powertools?label=Release&color=2563eb" height="20" alt="Release" /></a>
     <a href="https://github.com/WhiteBr1ck/agy-powertools/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/WhiteBr1ck/agy-powertools/ci.yml?label=CI" height="20" alt="CI" /></a>
     <a href="../LICENSE"><img src="https://img.shields.io/github/license/WhiteBr1ck/agy-powertools?label=License&color=16a34a" height="20" alt="Licence MIT" /></a>
-    <img src="https://img.shields.io/badge/Antigravity-2.33--2.42%2B-0f172a" height="20" alt="Antigravity 2.33-2.42+" />
+    <img src="https://img.shields.io/badge/Antigravity-2.33--2.43%2B-0f172a" height="20" alt="Antigravity 2.33-2.43+" />
     <img src="https://img.shields.io/badge/Node.js-%3E%3D22.13-339933" height="20" alt="Node.js >= 22.13" />
     <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20WSL2-475569" height="20" alt="Plateforme" />
   </p>
@@ -327,6 +327,13 @@ Les extensions ci-dessous sont maintenues et publiées indépendamment par des a
 
 ## Historique des versions
 
+### v2.21.0-beta.23
+
+**Corrections**
+- **compat** Prise en charge de la nouvelle structure des lignes de paramètres dans Antigravity 2.43.0, corrigeant le blocage de compatibilité qui empêchait le chargement du plugin après la mise à jour (#817, #819, PR #812)
+- **i18n** Compatibilité avec l'interface multilingue officielle d'Antigravity 2.42+ / 2.43.0 pour le style des groupes de la barre latérale, le menu contextuel, la copie de la réponse finale seule, l'état en direct et les libellés de durée en turc (PR #821)
+- **subagents** Correction de la validation des chemins relatifs d'images sous macOS lorsque l'espace de travail se trouve dans un répertoire lié par lien symbolique
+
 ### v2.21.0-beta.22
 
 **Nouveautés**
@@ -338,6 +345,9 @@ Les extensions ci-dessous sont maintenues et publiées indépendamment par des a
 **Corrections**
 - **overview** Stabilisation de la fenêtre hebdomadaire active lors de l'actualisation du quota afin d'éviter le clignotement entre l'usage du jour et celui de la semaine sur la vue d'ensemble
 - **quota** Réparation automatique des enregistrements hebdomadaires verrouillés en milieu de cycle par d'anciens pics brefs à 100 %, restaurant les totaux de la semaine sans perdre l'historique de consommation
+
+<details>
+<summary>v2.21.0-beta.20 / v2.20.0</summary>
 
 ### v2.21.0-beta.20
 
@@ -356,9 +366,6 @@ Les extensions ci-dessous sont maintenues et publiées indépendamment par des a
 - **intent** Augmentation du budget de jetons de sortie des modèles de raisonnement Gemini pour éviter les suggestions d'intention vides (#795, PR #796)
 - **companion** Actualisation automatique des quotas des adaptateurs compagnons après changement de réglages, retour du focus ou fin d'exécution d'un worker (PR #790)
 - **macos** Détection des applications Antigravity renommées ou reconditionnées via leur identifiant d'application et non uniquement par nom de fichier (PR #786)
-
-<details>
-<summary>v2.21.0-beta.19 / v2.20.0</summary>
 
 ### v2.21.0-beta.19
 
